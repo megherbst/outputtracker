@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zone 2 Watts/kg Tracker</title>
+  <meta name="theme-color" content="#0B0E11" />
+  <meta name="description" content="Track average Zone 2 Peloton output in watts per kilogram." />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Zone2 W/kg" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Zone 2 Output Log</div>
+      <h1>Watts per kilogram, over the 10-week block</h1>
+      <p class="subhead">Untrained ≈ 1.0 W/kg · Recreational ≈ 2.0 W/kg · Professional ≈ 3–4 W/kg</p>
+    </header>
+
+    <div class="install-banner" id="installBanner">
+      <span>Install this for one-tap access from your home screen</span>
+      <button id="installBtn">Install</button>
+    </div>
+
+    <div class="card" id="bigNumberCard" style="display:none;">
+      <div class="big-number">
+        <div>
+          <div class="value" id="latestWkg">–<span> W/kg</span></div>
+          <div class="meta" id="latestMeta"></div>
+        </div>
+        <div class="delta" id="deltaWrap" style="display:none;">
+          <div class="amt" id="deltaAmt"></div>
+          <div class="label">since first logged ride</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chart-wrap" id="chartCard" style="display:none;">
+      <svg id="chartSvg" width="100%" height="220" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <form class="card" id="rideForm">
+      <div class="card-title">Log a ride</div>
+      <div class="type-toggle" id="typeToggle">
+        <button type="button" class="type-btn active" data-type="zone2">Zone 2</button>
+        <button type="button" class="type-btn" data-type="hard">Hard effort</button>
+      </div>
+      <input type="hidden" id="rideType" value="zone2" />
+      <div class="row">
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" required />
+        </div>
+        <div>
+          <label for="watts">Avg watts</label>
+          <input type="number" id="watts" inputmode="decimal" placeholder="63" required />
+        </div>
+        <div>
+          <label for="weight">Weight (lbs)</label>
+          <input type="number" id="weight" inputmode="decimal" placeholder="201" required />
+        </div>
+      </div>
+      <div class="row row-2">
+        <div>
+          <label for="duration">Duration (min)</label>
+          <input type="number" id="duration" inputmode="numeric" placeholder="30" />
+        </div>
+        <div>
+          <label for="notes">Notes (optional)</label>
+          <input type="text" id="notes" placeholder="FTP test, tempo, etc." />
+        </div>
+      </div>
+      <div class="error" id="formError" style="display:none;"></div>
+      <button type="submit" class="primary" id="submitBtn">Add ride</button>
+    </form>
+
+    <div class="card" id="filterCard">
+      <div class="card-title" style="margin-bottom:10px;">Showing history for:</div>
+      <div class="type-toggle" id="filterToggle">
+        <button type="button" class="type-btn active" data-filter="zone2">Zone 2</button>
+        <button type="button" class="type-btn" data-filter="hard">Hard effort</button>
+        <button type="button" class="type-btn" data-filter="all">All</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:0;">
+      <div class="card-title" style="padding:14px 20px 10px;">History</div>
+      <div id="historyList"></div>
+    </div>
+
+    <p class="footnote">
+      Saved on this device, so it works offline once installed. Reference line marks the "untrained" benchmark from the podcast, not a target for any single ride.
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
